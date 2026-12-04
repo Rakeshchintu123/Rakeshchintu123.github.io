@@ -166,6 +166,24 @@ h2::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 1
 @keyframes flow { to { stroke-dashoffset: -13; } }
 @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+/* Modern effects: Houdini animated borders, extruded name, 3D project swing, phone */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.glow::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none; background: conic-gradient(from var(--spin), var(--gold), #5b82c0, var(--gold), #5b82c0, var(--gold)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transition: opacity 300ms; }
+.glow:hover::before, .glow:focus-within::before { opacity: 1; }
+.intro h1 { text-shadow: calc(var(--ex, 1) * 1px) calc(var(--ey, 1) * 1px) 0 #1d56a5, calc(var(--ex, 1) * 2px) calc(var(--ey, 1) * 2px) 0 #1a4c92, calc(var(--ex, 1) * 3px) calc(var(--ey, 1) * 3px) 0 #17437f, calc(var(--ex, 1) * 4px) calc(var(--ey, 1) * 4px) 0 #143a6d, calc(var(--ex, 1) * 5px) calc(var(--ey, 1) * 5px) 0 #11315c, calc(var(--ex, 1) * 7px) calc(var(--ey, 1) * 7px) 16px rgb(0 0 0 / 0.45); transition: text-shadow 150ms ease-out; }
+.phone a { color: var(--on-navy); font: 600 clamp(1.05rem, 2.2vw, 1.4rem)/1.5 var(--display); text-decoration: none; }
+.phone a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+@media (prefers-reduced-motion: no-preference) {
+  .glow:hover::before, .glow:focus-within::before { animation: spin 3s linear infinite; }
+  @supports (animation-timeline: view()) {
+    .project.reveal { animation-name: swing-left; transform-origin: 0% 50%; }
+    .project.reveal:nth-of-type(even) { animation-name: swing-right; transform-origin: 100% 50%; }
+  }
+}
+@keyframes spin { to { --spin: 360deg; } }
+@keyframes swing-left { from { transform: perspective(1200px) rotateY(22deg) translateX(-50px); } to { transform: none; } }
+@keyframes swing-right { from { transform: perspective(1200px) rotateY(-22deg) translateX(50px); } to { transform: none; } }
+
 /* 3D tool cube and contact grid */
 .skills-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px 64px; align-items: center; }
 .cube-wrap { display: grid; justify-items: center; gap: 22px; }
@@ -262,7 +280,7 @@ h2::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 1
 
 <main id="main">
   <div class="wrap glance">
-    <dl class="tilt" data-tilt="5">
+    <dl class="tilt glow" data-tilt="5">
       <div><dt>Current role</dt><dd>DevOps Intern, Icore Software Technologies</dd></div>
       <div><dt>Education</dt><dd>B.Tech in Information Technology, 2026</dd></div>
       <div><dt>Location</dt><dd>Hosur, Tamil Nadu</dd></div>
@@ -282,27 +300,27 @@ h2::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 1
       <p><strong>DevOps Intern, Icore Software Technologies</strong><br>Coimbatore, 21 September 2026 to present</p>
     </div>
     <ul class="jobs reveal">
-      <li class="tilt" data-tilt="10">
+      <li class="tilt glow" data-tilt="10">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>
         <div><h3>Server support</h3><p>Help maintain Linux servers for live and demo websites, including Nginx, PHP-FPM and PM2.</p></div>
       </li>
-      <li class="tilt" data-tilt="10">
+      <li class="tilt glow" data-tilt="10">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3M7 8l5-5 5 5M4 15v6h16v-6"/></svg>
         <div><h3>Live deployment</h3><p>Deploy websites using GitLab CI/CD with syntax checks and manual approval.</p></div>
       </li>
-      <li class="tilt" data-tilt="10">
+      <li class="tilt glow" data-tilt="10">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3M12 15h5"/></svg>
         <div><h3>Bash scripts</h3><p>Use deployment scripts with dry runs, backups and rsync.</p></div>
       </li>
-      <li class="tilt" data-tilt="10">
+      <li class="tilt glow" data-tilt="10">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>
         <div><h3>Health checks</h3><p>Check server resources, logs and AWS service health when investigating issues.</p></div>
       </li>
-      <li class="tilt" data-tilt="10">
+      <li class="tilt glow" data-tilt="10">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
         <div><h3>Troubleshooting</h3><p>Help fix website errors and failed services.</p></div>
       </li>
-      <li class="tilt" data-tilt="10">
+      <li class="tilt glow" data-tilt="10">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
         <div><h3>Domains and SSL</h3><p>Configure domains, DNS records and SSL certificates.</p></div>
       </li>
@@ -350,7 +368,7 @@ h2::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 1
         <ul class="tags"><li>AWS</li><li>Terraform</li><li>Jenkins</li><li>Docker</li><li>Kubernetes</li><li>Python</li></ul>
         <p><a href="https://github.com/Rakeshchintu123/cloud-native-app">View cloud-native-app on GitHub</a></p>
       </div>
-      <figure class="tilt" data-tilt="9">
+      <figure class="tilt glow" data-tilt="9">
         <svg viewBox="0 0 360 220" role="img" aria-label="Requests enter the LoadBalancer on port 80 and reach one of three Flask pods on port 5002.">
           <defs><marker id="tip-a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><polygon class="tip" points="0,0 10,5 0,10"/></marker></defs>
           <text class="note" x="2" y="98">port 80</text>
@@ -374,7 +392,7 @@ h2::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 1
         <ul class="tags"><li>Jenkins</li><li>Docker Hub</li><li>Kubernetes</li><li>Terraform</li><li>Python</li></ul>
         <p><a href="https://github.com/Rakeshchintu123/devops-cicd-project">View devops-cicd-project on GitHub</a></p>
       </div>
-      <figure class="tilt" data-tilt="9">
+      <figure class="tilt glow" data-tilt="9">
         <svg viewBox="0 0 360 220" role="img" aria-label="Jenkins pushes an image to Docker Hub and tells Kubernetes to use it. Kubernetes uses the image from Docker Hub.">
           <defs><marker id="tip-b" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><polygon class="tip" points="0,0 10,5 0,10"/></marker></defs>
           <rect class="main" x="4" y="10" width="112" height="50" rx="8"/><text class="light" x="60" y="40" text-anchor="middle">Jenkins</text>
@@ -393,7 +411,7 @@ h2::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 1
         <p>Terraform creates a VPC with subnets, routes and an internet gateway. Nginx serves an HTML/CSS website from an EC2 instance.</p>
         <ul class="tags"><li>AWS VPC</li><li>EC2</li><li>Terraform</li><li>Nginx</li></ul>
       </div>
-      <figure class="tilt" data-tilt="9">
+      <figure class="tilt glow" data-tilt="9">
         <svg viewBox="0 0 360 220" role="img" aria-label="Web requests pass through the internet gateway into the VPC and reach Nginx on an EC2 instance in a subnet.">
           <defs><marker id="tip-c" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><polygon class="tip" points="0,0 10,5 0,10"/></marker></defs>
           <rect class="area" x="132" y="10" width="224" height="200" rx="8"/><text x="146" y="34">VPC</text>
@@ -457,11 +475,13 @@ h2::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 1
   <div class="wrap">
     <div>
       <h2>Contact</h2>
-      <p>For entry-level DevOps and cloud opportunities, please contact me by email or on LinkedIn.</p>
+      <p>For entry-level DevOps and cloud opportunities, please contact me by phone, email or LinkedIn.</p>
     </div>
     <div>
+      <p class="phone"><a href="tel:+918754653129">+91 87546 53129</a></p>
       <p class="email" id="email">rakeshvijay058@gmail.com</p>
       <div class="actions">
+        <a class="button" href="tel:+918754653129" style="color: var(--navy)" data-magnetic>Call me</a>
         <button class="button" id="copy-email" type="button" data-magnetic>Copy email</button>
         <a href="https://www.linkedin.com/in/rakesh-kumar-k-b9794629a">LinkedIn</a>
         <a href="https://github.com/Rakeshchintu123">GitHub</a>
@@ -613,8 +633,13 @@ document.getElementById('copy-email').addEventListener('click', async function (
     if (e.pointerType === 'touch') { return; }
     var r = hero.getBoundingClientRect();
     hero.style.setProperty('--hx', (e.clientX - r.left).toFixed(0) + 'px');
+    if (!still.matches) {
+      hero.style.setProperty('--ex', Math.max(-1.6, Math.min(1.6, (r.width / 2 - (e.clientX - r.left)) / (r.width / 2) * 1.6)).toFixed(2));
+      hero.style.setProperty('--ey', Math.max(-1.6, Math.min(1.6, (r.height / 2 - (e.clientY - r.top)) / (r.height / 2) * 1.6)).toFixed(2));
+    }
     hero.style.setProperty('--hy', (e.clientY - r.top).toFixed(0) + 'px');
   });
+  hero.addEventListener('pointerleave', function () { hero.style.removeProperty('--ex'); hero.style.removeProperty('--ey'); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-magnetic]'), function (el) {
     el.addEventListener('pointermove', function (e) {
       if (still.matches || !fine.matches || e.pointerType === 'touch') { return; }
