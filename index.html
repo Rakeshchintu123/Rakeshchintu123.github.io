@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rakesh Kumar K Portfolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2748'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='27' font-weight='700' fill='%23f5b942' text-anchor='middle'%3ERK%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rakeshchintu123.github.io/">
+<meta property="og:title" content="Rakesh Kumar K | DevOps &amp; Cloud Engineer">
+<meta property="og:description" content="Fresher DevOps and Cloud Engineer with internship experience in Linux, AWS and CI/CD. Projects with Docker, Kubernetes, Jenkins and Terraform.">
+<meta property="og:image" content="https://rakeshchintu123.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rakesh Kumar K, DevOps and Cloud Engineer">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Rakesh Kumar K, DevOps and Cloud Engineer (fresher) based in Hosur. Linux, AWS and CI/CD experience and projects.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Sora:wght@600;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
@@ -156,6 +166,27 @@ h2::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 1
 @keyframes flow { to { stroke-dashoffset: -13; } }
 @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+/* 3D tool cube and contact grid */
+.skills-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px 64px; align-items: center; }
+.cube-wrap { display: grid; justify-items: center; gap: 22px; }
+.cube-scene { --s: 200px; width: var(--s); height: var(--s); margin: 24px; perspective: 900px; cursor: grab; touch-action: pan-y; }
+.cube-scene.grabbing { cursor: grabbing; }
+.cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(-22deg) rotateY(35deg); }
+.face { position: absolute; inset: 0; display: grid; place-items: center; border: 2px solid var(--gold); border-radius: 18px; background: radial-gradient(circle at 30% 25%, #1f4a80, var(--navy) 70%); color: var(--on-navy); font: 700 1.3rem/1.2 var(--display); text-align: center; box-shadow: inset 0 0 30px rgb(0 0 0 / 0.35); }
+.f1 { transform: translateZ(calc(var(--s) / 2)); }
+.f2 { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.f3 { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.f4 { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.f5 { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.f6 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+.cube-shadow { width: 150px; height: 18px; margin-top: -10px; border-radius: 50%; background: radial-gradient(rgb(13 39 72 / 0.3), transparent 70%); }
+.hint { display: none; font-size: 0.95rem; }
+@media (hover: hover) and (pointer: fine) { .hint { display: block; } }
+.contact { position: relative; isolation: isolate; overflow: hidden; }
+.floor { position: absolute; left: -60%; right: -60%; bottom: 0; z-index: -1; height: 300%; background-image: linear-gradient(rgb(245 185 66 / 0.5) 1.5px, transparent 1.5px), linear-gradient(90deg, rgb(245 185 66 / 0.5) 1.5px, transparent 1.5px); background-size: 64px 64px; transform: perspective(420px) rotateX(70deg); transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 40%); mask-image: linear-gradient(to top, #000 0%, transparent 40%); }
+@media (prefers-reduced-motion: no-preference) { .floor { animation: floor 2.6s linear infinite; } }
+@keyframes floor { to { background-position: 0 64px; } }
+
 /* 3D effects */
 .tilt { --glare: rgb(255 255 255 / 0.5); position: relative; transform-style: preserve-3d; transition: transform 350ms ease-out, box-shadow 350ms ease-out; box-shadow: calc(var(--sx, 0) * 1px) calc(18px + var(--sy, 0) * 1px) 44px rgb(13 39 72 / 0.14); }
 .tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), var(--glare), transparent 55%); opacity: 0; transition: opacity 300ms; }
@@ -178,6 +209,8 @@ h2::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 1
 @keyframes rise { from { transform: perspective(1000px) rotateX(16deg) translateY(56px) scale(0.97); } to { transform: none; } }
 
 @media (max-width: 860px) {
+  .skills-layout { grid-template-columns: minmax(0, 1fr); }
+  .cube-scene { --s: 160px; }
   .opening, .project, .contact .wrap { grid-template-columns: minmax(0, 1fr); }
   .opening { gap: 36px; padding-block: 24px 112px; }
   .portrait { max-width: 290px; justify-self: start; }
@@ -376,12 +409,21 @@ h2::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 1
   <div class="band">
     <section class="wrap block" id="skills">
       <h2>Technical skills</h2>
+      <div class="skills-layout">
       <div class="skills reveal">
         <div><h3>AWS cloud</h3><ul class="tags"><li>EC2</li><li>S3</li><li>IAM</li><li>VPC</li><li>RDS</li><li>ECR</li><li>EKS</li><li>Auto Scaling</li><li>CloudWatch</li></ul></div>
         <div><h3>DevOps</h3><ul class="tags"><li>Docker</li><li>Docker Compose</li><li>Kubernetes</li><li>Jenkins</li><li>GitLab CI/CD</li><li>Terraform</li></ul></div>
         <div><h3>Systems</h3><ul class="tags"><li>Linux</li><li>Windows</li><li>Nginx</li><li>PHP-FPM</li><li>PM2</li></ul></div>
         <div><h3>Code and data</h3><ul class="tags"><li>Python</li><li>Bash</li><li>MySQL</li><li>Git</li><li>GitHub</li><li>GitLab</li></ul></div>
         <div><h3>Networking</h3><ul class="tags"><li>DNS</li><li>TCP/IP</li><li>SSH</li><li>SSL</li><li>Subnetting</li><li>Security groups</li><li>Load balancers</li></ul></div>
+      </div>
+      <div class="cube-wrap" aria-hidden="true">
+        <div class="cube-scene" id="cube-scene">
+          <div class="cube" id="cube"><span class="face f1">AWS</span><span class="face f2">Docker</span><span class="face f3">Kubernetes</span><span class="face f4">Jenkins</span><span class="face f5">Terraform</span><span class="face f6">Linux</span></div>
+        </div>
+        <div class="cube-shadow"></div>
+        <p class="hint">Drag the cube to turn it</p>
+      </div>
       </div>
     </section>
   </div>
@@ -411,6 +453,7 @@ h2::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 1
 </main>
 
 <footer class="navy contact" id="contact">
+  <div class="floor" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <h2>Contact</h2>
@@ -625,6 +668,41 @@ document.getElementById('copy-email').addEventListener('click', async function (
     }, { threshold: 0.4 });
     watcher.observe(document.querySelector('.terminal'));
   }
+}());
+
+(function () {
+  var scene = document.getElementById('cube-scene'), cube = document.getElementById('cube');
+  if (!scene || !cube) { return; }
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var rx = -22, ry = 35, last = 0, raf = 0, drag = null, visible = false;
+  function apply() { cube.style.transform = 'rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg)'; }
+  function tick(now) {
+    raf = 0;
+    var dt = last ? Math.min((now - last) / 1000, 0.05) : 0; last = now;
+    if (!drag) { ry += dt * 28; }
+    apply();
+    if (visible && !still.matches) { raf = requestAnimationFrame(tick); } else { last = 0; }
+  }
+  function start() { if (!raf && visible && !still.matches) { last = 0; raf = requestAnimationFrame(tick); } }
+  scene.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse') { return; }
+    drag = { x: e.clientX, y: e.clientY, rx: rx, ry: ry };
+    scene.setPointerCapture(e.pointerId); scene.classList.add('grabbing');
+  });
+  scene.addEventListener('pointermove', function (e) {
+    if (!drag) { return; }
+    ry = drag.ry + (e.clientX - drag.x) * 0.5;
+    rx = Math.max(-70, Math.min(70, drag.rx - (e.clientY - drag.y) * 0.5));
+    apply();
+  });
+  function release() { drag = null; scene.classList.remove('grabbing'); }
+  scene.addEventListener('pointerup', release);
+  scene.addEventListener('pointercancel', release);
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; start(); }).observe(scene);
+  }
+  if (still.addEventListener) { still.addEventListener('change', start); }
+  apply();
 }());
 </script>
 </body>
