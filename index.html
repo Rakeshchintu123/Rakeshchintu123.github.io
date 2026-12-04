@@ -95,6 +95,9 @@ figure .tip { fill: currentColor; }
 .skills { display: grid; gap: 24px; }
 .skills > div { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 10px 32px; align-items: start; }
 .skills h3 { padding-top: 5px; }
+.edu { display: grid; gap: 52px; }
+.edu-group { display: grid; gap: 24px; }
+.edu-group h3 { color: var(--blue); font-size: 1.15rem; letter-spacing: 0.02em; text-transform: uppercase; }
 .timeline { display: grid; padding: 0; list-style: none; }
 .timeline li { position: relative; display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 4px 72px; padding-bottom: 36px; }
 .timeline li:last-child { padding-bottom: 0; }
@@ -385,12 +388,24 @@ h2::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 1
 
   <section class="wrap block" id="education">
     <h2>Education and training</h2>
-    <ol class="timeline reveal">
-      <li><span>February to August 2026</span><div><strong>AWS and DevOps training</strong><span>PumoTechnovation</span></div></li>
-      <li><span>2022 to 2026</span><div><strong>B.Tech in Information Technology</strong><span>Adithya Institute of Technology, CGPA&nbsp;7.43</span></div></li>
-      <li><span>June to July 2025</span><div><strong>DevOps</strong><span>CodeTech</span></div></li>
-      <li><span>February 2025</span><div><strong>AWS Cloud Assessment</strong><span>LearnTube</span></div></li>
-    </ol>
+    <div class="edu">
+      <div class="edu-group">
+        <h3>Education</h3>
+        <ol class="timeline reveal">
+          <li><span>2022 to 2026</span><div><strong>B.Tech in Information Technology</strong><span>Adithya Institute of Technology, CGPA&nbsp;7.43</span></div></li>
+          <li><span>2021 to 2022</span><div><strong>Higher Secondary Certificate (HSC)</strong><span>CSI Christ Matriculation Higher Secondary School, 60%</span></div></li>
+          <li><span>2019 to 2020</span><div><strong>Secondary School Leaving Certificate (SSLC)</strong><span>Ineca Matriculation Higher Secondary School, 76%</span></div></li>
+        </ol>
+      </div>
+      <div class="edu-group">
+        <h3>Training</h3>
+        <ol class="timeline reveal">
+          <li><span>February to August 2026</span><div><strong>AWS and DevOps training</strong><span>PumoTechnovation</span></div></li>
+          <li><span>June to July 2025</span><div><strong>DevOps</strong><span>CodeTech</span></div></li>
+          <li><span>February 2025</span><div><strong>AWS Cloud Assessment</strong><span>LearnTube</span></div></li>
+        </ol>
+      </div>
+    </div>
     <p><strong>Spoken languages:</strong> Tamil, English, Hindi, Kannada, Telugu</p>
   </section>
 </main>
